@@ -1,162 +1,221 @@
-\# MLflow Iris Classification Experiment
+# MLflow Iris Classification Experiment
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![MLflow](https://img.shields.io/badge/MLflow-Experiment%20Tracking-orange)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-green)
+![Status](https://img.shields.io/badge/Project-Complete-brightgreen)
 
+## Project Overview
 
-\## Overview
+This project demonstrates a **complete MLflow workflow for machine learning experiment tracking and model lifecycle management** using the **Iris dataset** from Scikit-learn.
 
+The goal of the project is to show how MLflow can be used to manage the **entire machine learning pipeline**, including experiment tracking, model comparison, artifact logging, inference validation, and model registration.
 
+The workflow simulates a **real-world ML experiment pipeline**, where multiple models are trained, evaluated, tracked, and the best model is registered for future use.
 
-This project demonstrates the \*\*complete MLflow experiment tracking and model lifecycle workflow\*\* using the \*\*Iris dataset\*\* from scikit-learn. The goal is to train multiple machine learning models, track experiments, log parameters and metrics, store artifacts, validate inference payloads, and register the best model in the MLflow Model Registry.
+---
 
+## Key Features
 
+* MLflow experiment tracking
+* Training multiple ML models for comparison
+* Parameter and metric logging
+* Artifact logging (visualizations)
+* Model versioning and registration
+* Payload validation before inference
+* Model run comparison through MLflow UI
 
-\## Workflow Explanation
+---
 
+## Dataset
 
+The project uses the **Iris dataset**, a well-known dataset in machine learning used for classification tasks.
 
-\### 1. Experiment Tracking
+| Property | Value        |
+| -------- | ------------ |
+| Dataset  | Iris Dataset |
+| Source   | Scikit-learn |
+| Samples  | 150          |
+| Features | 4            |
+| Classes  | 3            |
 
+### Feature Description
 
+| Feature      | Description           |
+| ------------ | --------------------- |
+| Sepal Length | Length of sepal in cm |
+| Sepal Width  | Width of sepal in cm  |
+| Petal Length | Length of petal in cm |
+| Petal Width  | Width of petal in cm  |
 
-An MLflow experiment named \*\*Iris\_Experiment\*\* was created to track model training runs. Each run records parameters, metrics, artifacts, and model outputs.
+### Target Classes
 
+| Class ID | Flower     |
+| -------- | ---------- |
+| 0        | Setosa     |
+| 1        | Versicolor |
+| 2        | Virginica  |
 
+---
 
-\### 2. Model Training
+## Machine Learning Models
 
+Two classification models were trained and evaluated.
 
+| Model               | Description                                 |
+| ------------------- | ------------------------------------------- |
+| Logistic Regression | Baseline classification algorithm           |
+| Random Forest       | Ensemble model with multiple decision trees |
 
-Two machine learning models were trained for comparison:
+These models were compared using MLflow's **run comparison tools**.
 
+---
 
+## Experiment Workflow
 
-\* \*\*Logistic Regression\*\*
+| Task   | Description                                        |
+| ------ | -------------------------------------------------- |
+| Task 1 | Create MLflow experiment and track runs            |
+| Task 2 | Train Logistic Regression and Random Forest models |
+| Task 3 | Log model parameters and performance metrics       |
+| Task 4 | Generate and log visual artifacts                  |
+| Task 5 | Log trained model using MLflow                     |
+| Task 6 | Implement payload validation before prediction     |
+| Task 7 | Register trained model in MLflow Model Registry    |
+| Task 8 | Compare model runs using MLflow UI                 |
 
-\* \*\*Random Forest\*\*
+---
 
+## Logged Parameters
 
+| Model               | Parameters              |
+| ------------------- | ----------------------- |
+| Logistic Regression | C, max_iter             |
+| Random Forest       | n_estimators, max_depth |
 
-The Iris dataset was split into training and testing sets using `train\_test\_split()`.
+---
 
+## Evaluation Metrics
 
+| Metric    | Purpose                              |
+| --------- | ------------------------------------ |
+| Accuracy  | Overall prediction correctness       |
+| Precision | Correct positive predictions         |
+| Recall    | Ability to detect true positives     |
+| F1 Score  | Balance between precision and recall |
 
-\### 3. Parameter and Metric Logging
+---
 
+## Artifact Logging
 
+The following visual artifacts were generated and logged in MLflow:
 
-For each model, important parameters and metrics were logged using MLflow:
+| Artifact               | Purpose                      |
+| ---------------------- | ---------------------------- |
+| Confusion Matrix       | Visualize prediction results |
+| Model Comparison Chart | Compare model performance    |
 
+Artifacts are stored in the **MLflow UI under the Artifacts tab**.
 
+---
 
-\* Parameters: model type, C value (Logistic Regression), number of estimators and max depth (Random Forest)
+## Model Registration
 
-\* Metrics: Accuracy and F1 Score
+The best performing model was registered in the **MLflow Model Registry**.
 
+| Model Name             | Version   |
+| ---------------------- | --------- |
+| MLflow_Iris_Classifier | Version 1 |
 
+Model registration allows:
 
-\### 4. Artifact Logging
+* Model versioning
+* Lifecycle management
+* Deployment readiness
 
+---
 
+## Best Performing Model
 
-Two visual artifacts were generated and logged:
+After comparing runs in MLflow:
 
+**Random Forest performed the best.**
 
+| Model               | Accuracy | F1 Score |
+| ------------------- | -------- | -------- |
+| Logistic Regression | High     | High     |
+| Random Forest       | Highest  | Highest  |
 
-\* \*\*Confusion Matrix Plot\*\*
+Random Forest achieved the best performance across the evaluation metrics.
 
-\* \*\*Model Performance Comparison Plot\*\*
+---
 
+## Project Structure
 
+```
+ml_flow_project
+│
+├── iris_mlflow.ipynb
+├── README.md
+└── screenshots
+```
 
-These artifacts help visualize model performance and were stored in MLflow under the Artifacts section.
+---
 
+## Technologies Used
 
+| Technology       | Purpose                              |
+| ---------------- | ------------------------------------ |
+| Python           | Programming language                 |
+| Scikit-learn     | Machine learning models              |
+| MLflow           | Experiment tracking & model registry |
+| Matplotlib       | Data visualization                   |
+| Seaborn          | Statistical visualization            |
+| Jupyter Notebook | Development environment              |
 
-\### 5. Model Logging
+---
 
+## How to Run the Project
 
+Clone the repository:
 
-The trained Random Forest model was logged using:
+```
+git clone https://github.com/your-username/your-repo-name.git
+```
 
-`mlflow.sklearn.log\_model()`
+Navigate to the project directory:
 
+```
+cd ml_flow_project
+```
 
+Run the notebook:
 
-This saved the model files and environment configuration for reproducibility.
+```
+jupyter notebook
+```
 
+Start the MLflow UI:
 
+```
+mlflow ui
+```
 
-\### 6. Payload Validation for Inference
+Open in browser:
 
+```
+http://127.0.0.1:5000
+```
 
+---
 
-A payload validation function was implemented to ensure that:
+## Conclusion
 
+This project demonstrates how **MLflow can be used to manage the complete machine learning experiment lifecycle**. From training models to tracking experiments, logging artifacts, validating inference inputs, and registering models, MLflow provides a powerful framework for building reproducible and well-managed machine learning pipelines.
 
+---
 
-\* The input contains the correct number of features
+## Author
 
-\* No missing values exist
-
-\* All inputs are numeric
-
-
-
-Prediction is performed only after the input passes validation.
-
-
-
-\### 7. Model Registration
-
-
-
-The trained model was registered in the \*\*MLflow Model Registry\*\* with the name:
-
-
-
-\*\*MLflow\_Iris\_Classifier\*\*
-
-
-
-This allows version control and lifecycle management of the model.
-
-
-
-\### 8. Model Comparison
-
-
-
-The MLflow UI comparison feature was used to compare runs from both models using recorded metrics.
-
-
-
-\## Best Performing Model
-
-
-
-After comparing the results in the MLflow UI, the \*\*Random Forest model performed the best\*\*.
-
-
-
-\### Evaluation Metrics
-
-
-
-\* \*\*Accuracy\*\*
-
-\* \*\*F1 Score\*\*
-
-
-
-The Random Forest model achieved the highest accuracy and F1 score, making it the best-performing model for this experiment.
-
-
-
-\## Conclusion
-
-
-
-This project successfully demonstrates the \*\*end-to-end MLflow workflow\*\*, including experiment tracking, model training, parameter and metric logging, artifact management, model registration, and run comparison. MLflow provides an efficient way to manage machine learning experiments and track model performance throughout the development lifecycle.
-
-
-
+Machine Learning Experiment using **MLflow + Scikit-learn**
+Built as part of a hands-on ML workflow demonstration.
